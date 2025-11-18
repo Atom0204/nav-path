@@ -1,0 +1,161 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Poppins, sans-serif;
+    background: #f4f4f7;
+    color: #222;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 20px 0;
+    animation: fadeDown 0.6s ease-out;
+}
+
+h1 {
+    margin: 0;
+    color: #445;
+}
+
+.main-content {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    gap: 25px;
+}
+
+/* Canvas Section */
+.canvas-section {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+    animation: fadeLeft 0.6s ease-out;
+}
+
+/* Control Section */
+.control-section {
+    width: 330px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Panels */
+.panel {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* Inputs */
+.input-group input {
+    width: 29%;
+    padding: 6px;
+    margin: 3px 0;
+    border-radius: 8px;
+    border: 1px solid #bbb;
+}
+
+.input-group button {
+    width: 100%;
+    margin-top: 5px;
+    padding: 8px;
+    border: none;
+    background: #5568ee;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.input-group button:hover {
+    background: #3b52d8;
+    transform: scale(1.03);
+}
+
+/* Algorithm Buttons */
+.algo-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.algo-btn {
+    width: 32%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+    transition: 0.25s;
+    transform-origin: center;
+}
+
+.algo-btn:hover {
+    transform: scale(1.07);
+}
+
+/* Button Colors */
+.bfs { background: #5a8dee; }
+.dfs { background: #7d5fff; }
+.dijkstra { background: #f5a623; }
+
+.bfs:hover { background: #3f74d2; }
+.dfs:hover { background: #623fe4; }
+.dijkstra:hover { background: #db8d12; }
+
+/* Clear Button */
+.btn-clear {
+    width: 100%;
+    padding: 10px;
+    background: #ee5555;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-clear:hover {
+    background: #dd3d3d;
+    transform: scale(1.03);
+}
+
+/* Results */
+.results {
+    background: #f7f7fc;
+    padding: 10px;
+    min-height: 40px;
+    border-radius: 8px;
+    border-left: 4px solid #5568ee;
+}
+
+/* Fade Animations */
+.fade-in {
+    animation: fadeIn 0.7s ease-out forwards;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

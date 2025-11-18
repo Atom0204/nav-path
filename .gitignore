@@ -1,0 +1,41 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+*.sqlite3
+
+# --- Environment (your venv named v21) ---
+v21/
+
+# --- Flask / Cache ---
+instance/
+.env
+*.log
+
+# --- Bytecode / Build ---
+build/
+dist/
+*.spec
+
+# --- VS Code ---
+.vscode/
+
+# --- OS Files ---
+.DS_Store
+Thumbs.db
+
+# --- Pip / Poetry / Dependencies ---
+pip-wheel-metadata/
+.venv/
+.env/
+*.egg-info/
+
+# --- Flask specific ---
+*.db
+*.sqlite
+
+# --- Static cache (optional) ---
+static/*.cache

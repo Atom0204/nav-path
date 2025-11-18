@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Pathfinder</title>
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- NEW: RGB Flowing Gradient CSS -->
+    <style>
+        /* Flowing RGB wave for final path */
+        .rgb-wave {
+            background: linear-gradient(
+                90deg,
+                red,
+                orange,
+                yellow,
+                green,
+                cyan,
+                blue,
+                violet,
+                red
+            );
+            background-size: 400% 100%;
+            animation: rgbFlow 3s linear infinite;
+        }
+
+        @keyframes rgbFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 400% 50%; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Navigation Pathfinder</h1>
+            <p>Visualize BFS, DFS, and Dijkstra's Algorithm</p>
+        </header>
+        
+        <div class="main-content">
+            
+            <!-- Canvas Section -->
+            <div class="canvas-section">
+                <canvas id="graphCanvas" width="700" height="600"></canvas>
+            </div>
+            
+            <!-- Controls -->
+            <div class="control-section">
+
+                <!-- Add Nodes -->
+                <div class="panel fade-in">
+                    <h2>Add Nodes</h2>
+                    <div class="input-group">
+                        <input type="number" id="nodeId" placeholder="Node ID" min="1">
+                        <input type="number" id="nodeX" placeholder="X Position" min="0" max="700">
+                        <input type="number" id="nodeY" placeholder="Y Position" min="0" max="600">
+                        <button onclick="addNode()">Add Node</button>
+                    </div>
+                </div>
+                
+                <!-- Add Edges -->
+                <div class="panel fade-in">
+                    <h2>Add Edges</h2>
+                    <div class="input-group">
+                        <input type="number" id="fromNode" placeholder="From Node" min="1">
+                        <input type="number" id="toNode" placeholder="To Node" min="1">
+                        <input type="number" id="edgeWeight" placeholder="Weight" min="1" value="1">
+                        <button onclick="addEdge()">Add Edge</button>
+                    </div>
+                </div>
+<!-- Delete Node -->
+<div class="panel fade-in">
+    <h2>Delete Node</h2>
+    <div class="input-group">
+        <input type="number" id="deleteNodeId" placeholder="Node ID to delete" min="1">
+        <button onclick="deleteNodeById()">Delete Node</button>
+    </div>
+</div>
+
+                
+                <!-- Algorithms -->
+                <div class="panel fade-in">
+                    <h2>Run Algorithms</h2>
+                    <div class="input-group">
+                        <input type="number" id="startNode" placeholder="Start Node" min="1">
+                        <input type="number" id="endNode" placeholder="End Node" min="1">
+                    </div>
+
+                    <div class="algo-buttons">
+                        <button class="algo-btn bfs" onclick="runAlgorithm('bfs')">BFS</button>
+                        <button class="algo-btn dfs" onclick="runAlgorithm('dfs')">DFS</button>
+                        <button class="algo-btn dijkstra" onclick="runAlgorithm('dijkstra')">Dijkstra</button>
+                    </div>
+
+                    <button class="btn-clear" onclick="clearGraph()">Clear Graph</button>
+                </div>
+                
+                <!-- Results -->
+                <div class="panel fade-in">
+                    <h2>Results</h2>
+                    <div id="results" class="results">
+                        <p>Run an algorithm to see results</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+    <!-- MAIN SCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
